@@ -1,0 +1,18 @@
+{
+  "name": "Orchard",
+  "dataColors": [
+    "#3669C4",
+    "#BC542D",
+    "#456690",
+    "#CCA13F",
+    "#79B9AE",
+    "#77476D",
+    "#1B2543"
+  ],
+  "good": "#3669C4",
+  "bad": "#BC542D",
+  "neutral": "#CCA13F",
+  "foreground": "#1B2543",
+  "background": "#FFFFFF",
+  "tableAccent": "#3669C4"
+}
