@@ -1,0 +1,6 @@
+# Python 3.12 with SQLite 3.37 or newer
+numpy==2.2.6
+pandas==3.0.1
+scipy==1.15.3
+scikit-learn==1.6.1
+python-calamine==0.3.2

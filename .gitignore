@@ -1,0 +1,15 @@
+/build/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.sqlite
+*.xlsx
+*.zip
+.pbi/
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
