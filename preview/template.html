@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer retention &amp; revenue | Retail analytics</title>
+<style>
+:root{--ink:#162342;--muted:#526380;--edge:#dce2eb;--ocean:#285dc0;--amber:#a84a25;--white:#fff;--bg:#f1f4fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;padding:32px 0 0}main,.center,footer{max-width:1220px;margin:auto;padding:0 30px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4.4vw,42px);line-height:1.18;letter-spacing:-.035em;font-weight:650}
+.eyebrow{font-weight:700;letter-spacing:2px;font-size:11px;text-transform:uppercase;color:#a9c6fd;margin-bottom:10px}
+header p{color:#ccd7f1;margin-top:8px}nav{display:flex;gap:28px;margin-top:19px}
+button,select{font:inherit;border:1px solid #c8d1e1;color:var(--ink);border-radius:7px;background:white;padding:8px 13px;cursor:pointer}button:hover,select:hover{background:#e8efff}
+nav button{border:none;border-radius:0;color:#bed0f8;background:none;padding:13px 2px;font-weight:600;box-shadow:inset 0 -4px transparent}nav button[aria-pressed=true]{color:white;box-shadow:inset 0 -4px #91bcff}nav button:hover{background:#29395d}button:focus-visible,select:focus-visible{outline:3px solid #e69445;outline-offset:2px}
+.controls,.group,.wide{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.controls,.wide{justify-content:space-between}.controls{padding:20px 0}.group label{color:var(--muted);font-size:13px;font-weight:600}select{margin-left:7px}
+#download{font-weight:600;color:var(--ocean)}.cards,.split{display:grid;gap:15px;margin:0 0 17px;grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+.panel,.metric{background:white;padding:22px;border:1px solid var(--edge);border-radius:12px;box-shadow:0 2px 3px #132d5604;min-width:0}
+.metric{padding:16px 18px}.metric strong{font-size:clamp(24px,2.6vw,34px);line-height:1.35;display:block;font-weight:640;letter-spacing:-.03em;margin:3px 0}.metric span{font-weight:600;color:var(--muted);font-size:13px}
+h2{font-weight:650;letter-spacing:-.02em;font-size:20px;line-height:1.3}h3{font-size:16px}small,.sub,footer{font-size:13px;color:var(--muted)}.sub{margin:6px 0 14px}
+.accent{color:var(--ocean)}.warm{color:var(--amber)}.callout{background:#e7efff;border-left:4px solid var(--ocean);padding:14px 18px;margin:17px 0;line-height:1.6}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:10px 11px;border-bottom:1px solid #e6ebf1}th{font-weight:600;color:var(--muted);font-size:12px}tbody th{color:var(--ink);font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:2px}tbody tr:last-child>*{border-bottom:none}tbody tr:hover{background:#f2f5fa}
+.track{height:9px;border-radius:3px;background:#ebeff6;overflow:hidden}.track i{display:block;border-radius:3px;height:100%;background:var(--ocean)}.row{margin-top:19px}.row .wide{margin-bottom:6px;font-size:14px;font-weight:600}.row .track{height:11px}.bar .track{height:6px;margin-top:4px;min-width:80px}
+.heat td{padding:7px 8px;border:2px solid white;font-size:12px}.heat tbody th{position:sticky;left:0;background:white;padding-right:16px}.heat th{text-align:right}.heat th:first-child{text-align:left}
+footer{padding-top:22px;padding-bottom:35px}footer a{color:var(--ocean)}.blank{background:#f7f8fc;color:#97a4bd}#capwrap[hidden]{display:none}
+@media(max-width:870px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.center,main,footer{padding-left:16px;padding-right:16px}.group{gap:8px}nav{gap:18px}.panel{padding:16px}.metric{padding:12px}.cards,.split{gap:9px}nav button{font-size:14px}.metric strong{font-size:23px}.group label{display:flex;flex-direction:column}select{margin:0}.controls{gap:10px}}
+@media(max-width:490px){.metric strong{font-size:20px}nav{gap:11px}nav button{font-size:13px}.metric small{font-size:12px}.wide{gap:5px}h2{font-size:18px}}
+</style>
+<header><div class="center">
+<div class="eyebrow">Retail analytics &nbsp; / &nbsp; UK online retailer</div>
+<h1>Customer retention &amp; revenue</h1>
+<p>24 months of merchandise sales &nbsp; · &nbsp; December 2009 – November 2011 &nbsp; · &nbsp; GBP</p>
+<nav aria-label="Report views"><button data-view="outreach" aria-pressed="true">Outreach strategy</button><button data-view="cohorts" aria-pressed="false">Cohorts</button><button data-view="sales" aria-pressed="false">Revenue</button></nav>
+</div></header>
+<main><div class="controls"><div class="group">
+<label>Market <select id="market"><option>All markets</option><option>UK</option><option>International</option></select></label>
+<label id="capwrap">Contact limit <select id="cap"><option>100</option><option selected>250</option><option>500</option></select></label>
+</div><button id="download">Export table ↓</button></div>
+<div id="body" aria-live="polite"></div></main>
+<footer>Source &nbsp;·&nbsp; <a href="https://doi.org/10.24432/C5CG6D">D. Chen, Online Retail II, UCI (2012)</a> &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp;·&nbsp; Cleaned, aggregated and scored for this retrospective study. All filters run offline.</footer>
+<script type="application/json" id="extract">___DATA___</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('extract').textContent);
+const elem=id=>document.getElementById(id);
+const n=x=>x.toLocaleString('en-GB'), pct=x=>(x*100).toFixed(1)+'%', gbp=x=>'£'+n(Math.round(x/100));
+const sum=(a,key)=>a.reduce((total,r)=>total+Number(r[key]),0);
+const group=(arr,key)=>[...new Set(arr.map(r=>r[key]))].sort().map(k=>[k,arr.filter(r=>r[key]===k)]);
+const inMarket=m=>elem('market').value==='All markets'||m===elem('market').value;
+const card=(label,value,note,color='')=>'<div class="metric"><span>'+label+'</span><strong class="'+color+'">'+value+'</strong><small>'+note+'</small></div>';
+const bar=(v,color='var(--ocean)')=>'<div class="track"><i style="width:'+Math.min(100,100*v)+'%;background:'+color+'"></i></div>';
+const note=s=>'<p class="callout">'+s+'</p>';
+const heading=(h,s)=>'<h2>'+h+'</h2><p class="sub">'+s+'</p>';
+const table=(labels,rows,cls='')=>'<div class="scroll" tabindex="0"><table class="'+cls+'"><thead><tr>'+labels.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+let view='outreach', dataOut=[];
+function outreach(){
+ const buyers=D.customers.filter(r=>inMarket(r[1]));
+ const k=Math.min(buyers.length,+elem('cap').value), rate=sum(buyers,4)/buyers.length;
+ const ranked=['Risk','Balanced','Recency','Spend'].map((name,i)=>{
+   const list=[...buyers].sort((a,b)=>a[5+i]-b[5+i]).slice(0,k);
+   const inactive=list.filter(r=>r[4]===1);
+   return [name,inactive.length,inactive.length/k,sum(inactive,3),sum(list,3)];
+ });
+ const [risk,blend]=ranked, high=Math.max(...ranked.map(r=>r[3]));
+ dataOut=[['policy','contact_limit','inactive','precision','inactive_prior_gbp','total_prior_gbp'],...ranked.map(r=>[r[0],k,r[1],r[2].toFixed(5),(r[3]/100).toFixed(2),(r[4]/100).toFixed(2)])];
+ const rows=ranked.map(r=>[r[0],n(r[1]),'<div class="bar">'+pct(r[2])+bar(r[2])+'</div>',(r[2]/rate).toFixed(2)+'×','<div class="bar">'+gbp(r[3])+bar(r[3]/high,'#bc542d')+'</div>']);
+ const seg=group(buyers,2).map(([name,b])=>[name,b.length,sum(b,4)/b.length,sum(b.filter(r=>r[4]),3)]).sort((a,b)=>b[2]-a[2]);
+ const segments=seg.map(r=>'<div class="row"><div class="wide"><span>'+r[0]+' <small>· '+n(r[1])+'</small></span><span>'+pct(r[2])+'</span></div>'+bar(r[2])+'</div>').join('');
+ return '<div class="cards">'+card('Eligible buyers',n(buyers.length),'Ordered in the prior 180 days')+card('90-day inactivity',pct(rate),n(sum(buyers,4))+' placed no new order')+card('Risk list precision',pct(risk[2]),risk[1]+' of '+k+' became inactive','accent')+card('Balanced list value',gbp(blend[3]),'Past spend of inactive buyers','warm')+'</div>'+
+ '<div class="split"><div class="panel">'+heading('Which '+k+' customers would you contact?','September 2011 backtest. Each list takes the highest-ranked buyers in the selected market. Lift compares precision with the market’s inactivity rate.')+
+ table(['Ranking','Inactive','Precision','Lift','Prior spend¹'],rows)+
+ '<p class="sub">¹ Gross purchases in the preceding 180 days by those later inactive. These amounts measure past value only.</p>'+
+ '<p><b>How to read the trade-off</b></p><p>The risk list finds '+risk[1]+' inactive buyers with '+gbp(risk[3])+' in past sales. The balanced list finds '+blend[1]+' with '+gbp(blend[3])+'.</p></div>'+
+ '<div class="panel">'+heading('Inactivity by customer segment','Each bar shows the share with no order in the following 90 days. Counts show the eligible population.')+segments+'</div></div>'+
+ note('<b>Decision rule</b> &nbsp; Risk ranks by logistic regression score. Balanced prioritizes the higher-risk half of the full population, then ranks by score × prior spend. Recency starts with the longest absence. Spend starts with the largest purchases. A randomized pilot is needed to measure the effect of contact.')+
+ '<div class="panel">'+heading('Model check · all markets','Models were compared on June data before testing in September. The selected model ranked buyers well but overestimated inactivity. The observed rate was 39.3% against a 52.3% mean prediction.')+
+ table(['Model','June ROC-AUC','September ROC-AUC','Precision at 250','Brier score'],D.models.slice(3).map((r,i)=>[r.model,(+D.models[i].auc).toFixed(3),(+r.auc).toFixed(3),pct(+r.precision_250),r.brier?(+r.brier).toFixed(3):'—']))+'</div>';
+}
+function cohorts(){
+ const pool=D.cohorts.filter(r=>inMarket(r.market)).map(r=>({...r,age:+r.age}));
+ const cell=a=>a.length?sum(a,'active')/sum(a,'base'):null;
+ const ages=Array.from({length:12},(_,i)=>i+1),head=['First order','Buyers',...ages.map(i=>'M'+i)];
+ const lines=group(pool,'cohort').map(([name,b])=>[name,sum(b.filter(r=>!r.age),'base'),...ages.map(i=>cell(b.filter(r=>r.age===i)))]);
+ dataOut=[head,...lines.map(r=>r.map(x=>x===null?'':x))];
+ const heat=lines.map(r=>'<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td>'+r.slice(2).map(x=>x===null?'<td class="blank">—</td>':'<td style="background:rgba(32,83,179,'+Math.min(.99,.06+x*1.75)+');color:'+(x>.31?'white':'#122345')+'">'+Math.round(x*100)+'%</td>').join('')+'</tr>').join('');
+ return '<div class="cards">'+card('Buyers',n(sum(lines,1)),'First observed purchases')+[1,3,6].map(i=>{let b=pool.filter(r=>r.age===i);return card('Month '+i+' repeat rate',pct(cell(b)),n(sum(b,'active'))+' of '+n(sum(b,'base'))+' eligible buyers','accent')}).join('')+'</div>'+
+ '<div class="panel">'+heading('Repeat purchases by first order month','Read across a row to follow a cohort. Each cell shows the percentage purchasing in that particular month. A dash means the observation window ended.')+
+ '<div class="scroll" tabindex="0"><table class="heat"><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+heat+'</tbody></table></div></div>'+
+ note('Customers can return after skipping a month. The earliest cohort may contain existing buyers whose first purchases predate the dataset. The headline rates weight each observable cohort by its buyer count.');
+}
+function revenue(){
+ const rows=group(D.monthly.filter(r=>inMarket(r.market)),'month').map(([name,b])=>[name,sum(b,'purchases'),sum(b,'gross_pence'),sum(b,'credits_pence'),sum(b,'net_pence')]);
+ const gross=sum(rows,2),orders=sum(rows,1),peak=Math.max(...rows.map(r=>r[4]));
+ dataOut=[['month','orders','gross_gbp','credits_gbp','net_gbp'],...rows.map(r=>[r[0],r[1],...r.slice(2).map(x=>(x/100).toFixed(2))])];
+ return '<div class="cards">'+card('Net sales',gbp(sum(rows,4)),'Gross less credits','accent')+card('Orders',n(orders),'Merchandise invoices')+card('Gross per order',gbp(gross/orders),'Before credits')+card('Credit share',pct(sum(rows,3)/gross),gbp(sum(rows,3))+' in credits','warm')+'</div>'+
+ '<div class="panel">'+heading('Monthly sales after credits','Credits count in the month they were posted. Each bar compares net sales with the strongest month in the current selection.')+
+ table(['Month','Orders','Gross sales','Credits','Net sales','Share of peak'],rows.map(r=>[r[0],n(r[1]),gbp(r[2]),gbp(r[3]),gbp(r[4]),bar(r[4]/peak)]))+'</div>'+
+ note('The workbook contains only part of December 2011, so the analysis ends in November. Transactions without a customer ID are excluded from every month.');
+}
+function draw(){
+ document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===view)));
+ elem('capwrap').hidden=view!=='outreach';
+ for(let opt of elem('cap').options)opt.disabled=elem('market').value==='International'&&+opt.value>268;
+ if(elem('market').value==='International'&&+elem('cap').value>268)elem('cap').value='250';
+ elem('body').innerHTML=({outreach,cohorts,sales:revenue})[view]();
+}
+function serialize(){
+ return dataOut.map(row=>row.join(',')).join('\r\n')+'\r\n';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view;draw()});
+elem('market').onchange=elem('cap').onchange=draw;
+elem('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([serialize()],{type:'text/csv;charset=utf-8'}));
+ a.download=view+'-'+elem('market').value.replace(' ','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+draw();
+</script>
+</html>
