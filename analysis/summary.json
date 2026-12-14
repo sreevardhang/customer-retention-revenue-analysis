@@ -1,0 +1,9 @@
+{
+  "winner": "Logistic regression",
+  "cutoff": "2011-09-01",
+  "capacity": 250,
+  "buyers": 5824,
+  "net_pence": 1607279761,
+  "eligible": 2768,
+  "inactive": 1088
+}

@@ -1,0 +1,3 @@
+metric,low,high
+selected_auc,0.71337180,0.75149450
+auc_gain_vs_recency,0.05891097,0.09166197
